@@ -1,0 +1,298 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * BizMate design tokens — "Organic" direction.
+ * Surfaces: sand / oat / moss / sage / clay / terracotta / ochre. No pure white,
+ * no pure black, no cold greys. Corners 16–32px. Grain at ~3%.
+ * Semantic tokens follow the shadcn/ui naming so shadcn components work as-is.
+ */
+:root {
+  --radius: 1.25rem;
+
+  --background: #ddd0b5;
+  --foreground: #262819;
+  --card: #e8dcc7;
+  --card-foreground: #262819;
+  --popover: #e8dcc7;
+  --popover-foreground: #262819;
+  --primary: #606c38;
+  --primary-foreground: #f3ebda;
+  --secondary: #d4c7ab;
+  --secondary-foreground: #3f3d2b;
+  --muted: #d4c7ab;
+  --muted-foreground: #5f5842;
+  --accent: #c9d1b0;
+  --accent-foreground: #3b4322;
+  --destructive: #a4472a;
+  --destructive-foreground: #f3ebda;
+  --border: #c2b494;
+  --input: #b9a981;
+  --ring: #606c38;
+
+  --chart-1: #606c38;
+  --chart-2: #c66b3d;
+  --chart-3: #c08e3a;
+  --chart-4: #8b9d83;
+  --chart-5: #b08b6e;
+
+  --grain-opacity: 0.03;
+  --grain-blend: multiply;
+}
+
+.dark {
+  --background: #1b1d12;
+  --foreground: #e8dcc7;
+  --card: #262819;
+  --card-foreground: #e8dcc7;
+  --popover: #262819;
+  --popover-foreground: #e8dcc7;
+  --primary: #8b9d83;
+  --primary-foreground: #1b1d12;
+  --secondary: #323320;
+  --secondary-foreground: #d4c7ab;
+  --muted: #323320;
+  --muted-foreground: #b9ad8f;
+  --accent: #3b4322;
+  --accent-foreground: #dde2cb;
+  --destructive: #d9805a;
+  --destructive-foreground: #1b1d12;
+  --border: #3f3d2b;
+  --input: #504c38;
+  --ring: #8b9d83;
+  color-scheme: dark;
+
+  --grain-opacity: 0.03;
+  --grain-blend: screen;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --font-sans: "Epilogue Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Fraunces Variable", ui-serif, Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Organic radii: 16–32px. */
+  --radius-xs: 0.5rem;
+  --radius-sm: 0.75rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+
+  --ease-organic: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/*
+ * TRANSITIONAL BRIDGE — remove as screens migrate to semantic tokens.
+ * Screens written before the redesign use raw Tailwind palette classes
+ * (bg-neutral-*, bg-emerald-*, bg-white …). Remapping those scales to the
+ * Organic palette gives every existing screen the new look immediately.
+ * Once a screen uses only semantic tokens (bg-card, text-muted-foreground …)
+ * it no longer depends on this block.
+ */
+@theme {
+  --color-white: #e8dcc7;
+  --color-black: #1b1d12;
+
+  --color-neutral-50: #e3d6be;
+  --color-neutral-100: #dacbb0;
+  --color-neutral-200: #cdbe9f;
+  --color-neutral-300: #b9a981;
+  --color-neutral-400: #8a7e5f;
+  --color-neutral-500: #655d45;
+  --color-neutral-600: #504c38;
+  --color-neutral-700: #3f3d2b;
+  --color-neutral-800: #323320;
+  --color-neutral-900: #262819;
+  --color-neutral-950: #1b1d12;
+
+  --color-emerald-50: #dde2cb;
+  --color-emerald-100: #cdd5b6;
+  --color-emerald-200: #b5c096;
+  --color-emerald-300: #9aa874;
+  --color-emerald-400: #8b9d6a;
+  --color-emerald-500: #6d7b45;
+  --color-emerald-600: #606c38;
+  --color-emerald-700: #4d572c;
+  --color-emerald-800: #3b4322;
+  --color-emerald-900: #2c3319;
+  --color-emerald-950: #1d2210;
+
+  --color-teal-50: #dbe0d3;
+  --color-teal-300: #a9b8a2;
+  --color-teal-500: #8b9d83;
+  --color-teal-800: #3d4a3a;
+  --color-teal-950: #1f2a1f;
+
+  --color-red-50: #e6cdbc;
+  --color-red-200: #d0a187;
+  --color-red-300: #c98462;
+  --color-red-400: #c66b3d;
+  --color-red-600: #a4472a;
+  --color-red-700: #86371f;
+  --color-red-800: #6b2c19;
+  --color-red-900: #4f2112;
+  --color-red-950: #33160c;
+
+  --color-amber-50: #e9dcb8;
+  --color-amber-100: #e0cf9d;
+  --color-amber-200: #d6c183;
+  --color-amber-300: #cca861;
+  --color-amber-400: #c08e3a;
+  --color-amber-700: #7d5a1c;
+  --color-amber-800: #654715;
+  --color-amber-900: #4d350f;
+  --color-amber-950: #33230a;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    line-height: 1.55;
+    font-optical-sizing: auto;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Display type: tight leading, negative tracking that grows with size. */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-weight: 600;
+  }
+  h1 {
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+  }
+  h2 {
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+  }
+  h3 {
+    line-height: 1.2;
+    letter-spacing: -0.012em;
+  }
+
+  /* Money and counts must align in columns. */
+  table,
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  select {
+    background-color: var(--card);
+    color: var(--foreground);
+  }
+}
+
+/* Soft grain: SVG feTurbulence at ~3%, above content, never interactive. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  mix-blend-mode: var(--grain-blend);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Hero element "breathing": a barely-there scale cycle. 8s is ~0.125Hz, clear of the
+   ~0.2Hz zone Apple flags as uncomfortable, and the amplitude stays at 2.5%. */
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.025);
+  }
+}
+.breathe {
+  animation: breathe 8s var(--ease-organic) infinite;
+}
+
+/* Instant press feedback on anything pressable (applied on :active, not on release). */
+.press {
+  transition: transform 120ms ease-out;
+}
+.press:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .breathe {
+    animation: none;
+  }
+  .press:active {
+    transform: none;
+  }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Frosted surfaces fall back to solid when transparency is reduced. */
+@media (prefers-reduced-transparency: reduce) {
+  body::before {
+    display: none;
+  }
+  .material {
+    background-color: var(--card) !important;
+    backdrop-filter: none !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --border: #5f5842;
+    --input: #5f5842;
+  }
+}
+
+/* Translucent chrome: light material for controls, heavier for structure. */
+.material {
+  background-color: color-mix(in srgb, var(--card) 72%, transparent);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+}
