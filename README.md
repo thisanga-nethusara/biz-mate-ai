@@ -34,4 +34,4 @@ bizmate-ai/
 
 ## Setup (Local Development)
 
-Setup instructions will be expanded as each day's deliverables are implemented. See [.env.example](.env.example) for required environment variables and [PROGRESS.md](PROGRESS.md) for current development status.
+Setup instructions will be expanded as each day's deliverables are implemented, See [.env.example](.env.example) for required environment variables and [PROGRESS.md](PROGRESS.md) for current development status.
