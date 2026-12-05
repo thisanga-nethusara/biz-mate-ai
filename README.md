@@ -1,6 +1,6 @@
 # BizMate AI
 
-AI-powered business operations and financial record-keeping assistant for Sri Lankan small businesses! (default currency: `LKR`).
+AI-powered business operations and financial record-keeping assistant for Sri Lankan small businesses (default currency: `LKR`).
 
 ## Core Workflow
 
